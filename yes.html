@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>❤️</title>
+
+<style>
+
+body{
+margin:0;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+font-family:Arial;
+text-align:center;
+overflow:hidden;
+color:white;
+
+background: linear-gradient(-45deg,#ff758c,#ff7eb3,#ffb347,#87cefa);
+background-size:400% 400%;
+animation:gradientMove 10s ease infinite;
+}
+
+@keyframes gradientMove{
+0%{background-position:0% 50%;}
+50%{background-position:100% 50%;}
+100%{background-position:0% 50%;}
+}
+
+h1{
+font-size:60px;
+}
+
+p{
+font-size:25px;
+}
+
+.balloon{
+position:absolute;
+bottom:-100px;
+font-size:40px;
+animation:floatUp 6s linear infinite;
+}
+
+@keyframes floatUp{
+0%{transform:translateY(0);}
+100%{transform:translateY(-120vh);}
+}
+
+.confetti{
+position:absolute;
+width:10px;
+height:10px;
+top:-10px;
+animation:fall 4s linear infinite;
+}
+
+@keyframes fall{
+0%{transform:translateY(0) rotate(0);}
+100%{transform:translateY(110vh) rotate(360deg);}
+}
+
+</style>
+</head>
+
+<body>
+
+<div>
+
+<h1>Yayyy ❤️</h1>
+<p>I knew you would say YES 😍<br>
+You just made my day 💖</p>
+
+</div>
+
+<script>
+
+function createBalloon(){
+
+const balloon=document.createElement("div");
+balloon.classList.add("balloon");
+
+balloon.innerHTML="🎈";
+
+balloon.style.left=Math.random()*100+"vw";
+
+document.body.appendChild(balloon);
+
+setTimeout(()=>{
+balloon.remove();
+},6000);
+
+}
+
+setInterval(createBalloon,400);
+
+function createConfetti(){
+
+const confetti=document.createElement("div");
+confetti.classList.add("confetti");
+
+const colors=["red","yellow","blue","green","pink","orange"];
+
+confetti.style.left=Math.random()*100+"vw";
+confetti.style.background=colors[Math.floor(Math.random()*colors.length)];
+
+document.body.appendChild(confetti);
+
+setTimeout(()=>{
+confetti.remove();
+},4000);
+
+}
+
+setInterval(createConfetti,150);
+
+</script>
+
+</body>
+</html>
